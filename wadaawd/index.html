@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For ShaiShaii ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --yellow: #d6ad45;
+    --gold: #f0ca68;
+    --navy: #172b46;
+    --blue: #294762;
+    --ash: #8995a3;
+    --light-ash: #c3cbd3;
+    --cream: #f0eee8;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: Georgia, serif;
+}
+
+/* OPENING SCREEN */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background:
+        radial-gradient(circle at center, #3b5872, #14243a 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    max-width: 450px;
+    animation: fadeUp 1.2s ease;
+}
+
+.intro h1 {
+    color: var(--gold);
+    font-size: clamp(30px, 7vw, 45px);
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: var(--light-ash);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.envelope {
+    width: 150px;
+    height: 110px;
+    background: var(--yellow);
+    margin: 20px auto 35px;
+    position: relative;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: .5s;
+    box-shadow: 0 10px 35px #d6ad4540;
+}
+
+.envelope:hover {
+    transform: translateY(-10px) scale(1.08);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-top: 65px solid #f0ca68;
+    transform-origin: top;
+    transition: .5s;
+    z-index: 2;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "♡";
+    position: absolute;
+    top: 37px;
+    left: 61px;
+    color: #172b46;
+    font-size: 30px;
+    z-index: 3;
+}
+
+.open-btn {
+    background: var(--yellow);
+    color: var(--navy);
+    border: none;
+    padding: 15px 35px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .4s;
+}
+
+.open-btn:hover {
+    background: var(--gold);
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #d6ad4580;
+}
+
+/* NAVIGATION */
+
+nav {
+    width: 100%;
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #172b46ee;
+    backdrop-filter: blur(15px);
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px #00000030;
+}
+
+.logo {
+    font-size: 23px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--light-ash);
+    font-size: 14px;
+    transition: .3s;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    bottom: -7px;
+    left: 0;
+    transition: .3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.music-btn {
+    background: #d6ad4530;
+    border: 1px solid #d6ad4570;
+    color: var(--gold);
+    border-radius: 30px;
+    padding: 10px 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.music-btn:hover {
+    background: var(--yellow);
+    color: var(--navy);
+    transform: scale(1.08);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 80px;
+    position: relative;
+    background:
+        radial-gradient(circle at 20% 20%, #52677a80, transparent 40%),
+        radial-gradient(circle at 80% 80%, #b18c3e50, transparent 40%),
+        linear-gradient(135deg, #14243a, #263f59, #1b3048);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.5s ease;
+}
+
+.small-title {
+    letter-spacing: 5px;
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    color: #f8f7f2;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--light-ash);
+    max-width: 520px;
+    margin: auto;
+}
+
+.hero-flower {
+    font-size: 65px;
+    margin-bottom: 20px;
+    display: inline-block;
+    cursor: pointer;
+    transition: .5s;
+    animation: sway 3s ease-in-out infinite;
+}
+
+.hero-flower:hover {
+    transform: scale(1.4) rotate(20deg);
+}
+
+.main-btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 16px 35px;
+    background: var(--yellow);
+    color: var(--navy);
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 8px 25px #d6ad4540;
+    transition: .4s;
+}
+
+.main-btn:hover {
+    transform: translateY(-7px) scale(1.05);
+    background: var(--gold);
+    box-shadow: 0 12px 35px #d6ad4570;
+}
+
+.floating {
+    position: absolute;
+    font-size: 28px;
+    animation: float 7s infinite ease-in-out;
+    opacity: .7;
+}
+
+.f1 { top: 20%; left: 10%; }
+.f2 { top: 65%; left: 15%; animation-delay: 1s; }
+.f3 { top: 25%; right: 12%; animation-delay: 2s; }
+.f4 { bottom: 15%; right: 15%; animation-delay: 3s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-25px) rotate(12deg); }
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ABOUT */
+
+.about {
+    padding: 110px 8%;
+    text-align: center;
+    background: #e7e8e5;
+    color: var(--navy);
+}
+
+.section-label {
+    color: #9b772c;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-size: clamp(30px, 5vw, 45px);
+    color: #203955;
+    margin-bottom: 25px;
+}
+
+.about-text {
+    max-width: 700px;
+    margin: auto;
+    color: #586879;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.about-card {
+    max-width: 850px;
+    margin: 55px auto 0;
+    padding: 40px;
+    background: linear-gradient(135deg, #f8f7f0, #d9e0e5);
+    border: 1px solid #c3cbd3;
+    border-radius: 20px;
+    transition: .5s;
+    cursor: pointer;
+}
+
+.about-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 45px #172b4630;
+}
+
+.about-card:active {
+    transform: scale(.97);
+}
+
+.about-card .icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.about-card h3 {
+    color: #a7802e;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: #586879;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+/* LETTER SECTION */
+
+.letter-section {
+    padding: 110px 20px;
+    background: linear-gradient(135deg, #1c3049, #334d67, #1a2d44);
+    text-align: center;
+}
+
+.letter-section .section-title {
+    color: var(--gold);
+}
+
+.letter-section .about-text {
+    color: var(--light-ash);
+}
+
+.letter-box {
+    max-width: 750px;
+    margin: 40px auto 0;
+    padding: 55px 60px;
+    background: linear-gradient(145deg, #f4f2eb, #dce1e4);
+    border-radius: 15px;
+    box-shadow: 0 15px 45px #00000030;
+    border: 1px solid #d6ad4570;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    transition: .5s;
+}
+
+.letter-box:hover {
+    box-shadow: 0 20px 55px #d6ad4530;
+}
+
+.letter-box::before {
+    content: "♡";
+    position: absolute;
+    right: 20px;
+    top: 0;
+    font-size: 110px;
+    color: #d6ad4525;
+    pointer-events: none;
+}
+
+.letter-box h2 {
+    color: #a7802e;
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.letter-box p {
+    color: #46596d;
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.signature {
+    text-align: right;
+    color: #a7802e;
+    font-style: italic;
+    margin-top: 35px;
+}
+
+/* LETTER REVEAL */
+
+.hidden-letter {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: max-height 1.5s ease, opacity 1s ease, transform 1s ease;
+}
+
+.hidden-letter.show {
+    max-height: 1800px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.read-btn {
+    border: none;
+    background: #b18c3e;
+    color: #172b46;
+    padding: 15px 35px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .4s;
+    margin-top: 20px;
+}
+
+.read-btn:hover {
+    transform: scale(1.1);
+    background: #e1bd62;
+    box-shadow: 0 5px 20px #b18c3e60;
+}
+
+.read-btn:active {
+    transform: scale(.92);
+}
+
+/* SURPRISE SECTION */
+
+.special {
+    padding: 100px 20px;
+    text-align: center;
+    background: #e7e8e5;
+}
+
+.special-heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.special h2 {
+    font-size: clamp(28px, 5vw, 40px);
+    color: #a7802e;
+    margin-bottom: 20px;
+}
+
+.special p {
+    color: #586879;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 600px;
+    margin: auto;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.surprise-btn {
+    margin-top: 30px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 40px;
+    background: var(--navy);
+    color: var(--gold);
+    cursor: pointer;
+    transition: .4s;
+    box-shadow: 0 8px 20px #172b4625;
+}
+
+.surprise-btn:hover {
+    background: var(--yellow);
+    color: var(--navy);
+    transform: translateY(-5px);
+}
+
+.surprise-message {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: 1s ease;
+    color: #203955;
+}
+
+.surprise-message.show {
+    max-height: 250px;
+    opacity: 1;
+    margin-top: 25px;
+}
+
+.surprise-message h3 {
+    color: #a7802e;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #101e30;
+    color: #d0d6dc;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FALLING HEARTS */
+
+.heart {
+    position: fixed;
+    top: -30px;
+    z-index: 200;
+    pointer-events: none;
+    animation: fall 5s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CLICK RIPPLE */
+
+.ripple {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 500;
+    transform: translate(-50%, -50%);
+    animation: ripple .7s ease-out forwards;
+}
+
+@keyframes ripple {
+    to {
+        width: 75px;
+        height: 75px;
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    nav {
+        padding: 0 4%;
+        height: 65px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .nav-links {
+        gap: 9px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .music-btn {
+        padding: 8px 9px;
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 90vh;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .about, .letter-section {
+        padding: 80px 18px;
+    }
+
+    .about-card {
+        padding: 30px 20px;
+    }
+
+    .letter-box {
+        padding: 35px 23px;
+    }
+
+    .letter-box h2 {
+        font-size: 21px;
+    }
+
+    .letter-box p {
+        font-size: 13px;
+    }
+
+    .floating {
+        font-size: 20px;
+    }
+}
+
+@media(max-width: 380px) {
+    .logo {
+        font-size: 13px;
+    }
+
+    .nav-links {
+        gap: 6px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .music-btn {
+        padding: 7px;
+        font-size: 9px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING SCREEN -->
+
+<div class="intro" id="intro">
+    <div class="intro-content">
+
+        <div style="font-size:45px;"></div>
+
+        <h1>For ShaiShaii</h1>
+
+        <p>
+            I made something special for you.
+            There is a little surprise waiting inside.
+            Open it, mah! ♡
+        </p>
+
+        <div class="envelope" id="envelope"></div>
+
+        <button class="open-btn" onclick="openWebsite()">
+            OPEN MY LETTER ♡
+        </button>
+
+        <p style="margin-top:25px;font-size:12px;">
+            Made with love, just for you.
+        </p>
+
+    </div>
+</div>
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+    <source src="copilot.mp3" type="audio/mpeg">
+</audio>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">For ShaiShaii ♡</div>
+
+    <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#letter">Letter</a>
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+        🎵 Music
+    </button>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="floating f1">💛</div>
+    <div class="floating f2">💛</div>
+    <div class="floating f3">💙</div>
+    <div class="floating f4">💙</div>
+
+    <div class="hero-content">
+
+        <div class="hero-flower" onclick="celebration()">
+            🌻
+        </div>
+
+        <div class="small-title">
+            A SPECIAL MESSAGE FOR YOU
+        </div>
+
+        <h1>
+            Hello, <span>ShaiShaii.</span>
+        </h1>
+
+        <p>
+            Even if distance keeps us apart,
+            you will always have a special place in my heart.
+            I made this little website just for you.
+        </p>
+
+        <a href="#letter" class="main-btn">
+            CLICK MO YUNG HEART KO ♡
+        </a>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="reveal">
+
+        <div class="section-label">A LITTLE SOMETHING</div>
+
+        <h2 class="section-title">
+            Made With Love ♡
+        </h2>
+
+        <p class="about-text">
+            Sometimes, words are not enough to show
+            how much someone means to us. So I made
+            this small website to give you something
+            special and remind you how important you are.
+        </p>
+
+    </div>
+
+    <div class="about-card reveal" onclick="celebration()">
+
+        <div class="icon">💌</div>
+
+        <h3>Just For You</h3>
+
+        <p>
+            Every little detail on this website
+            is made with love. I hope this simple
+            surprise makes you smile, even from far away.
+        </p>
+
+        <p style="margin-top:15px;color:#a7802e;">
+            Click me for a little surprise! ♡
+        </p>
+
+    </div>
+
+</section>
+
+<!-- LOVE LETTER -->
+
+<section class="letter-section" id="letter">
+
+    <div class="reveal">
+
+        <div class="section-label">
+            WORDS FROM MY PUSO, HEART HEART
+        </div>
+
+        <h2 class="section-title">
+            HAPPY NEW YEARRRR!!
+        </h2>
+
+        <p class="about-text">
+            I have something I want you to read.
+            Take your time, this is for you.
+        </p>
+
+    </div>
+
+    <div class="letter-box reveal">
+
+        <h2>To My Favorite Person 🌻</h2>
+
+        <p>
+            Hello, ShaiShai! :33
+        </p>
+
+        <p>
+            I just want to say thank you for being
+            part of my life. Even though we are far
+            away from each other, you still make me
+            feel loved and happy.
+        </p>
+
+        <p>
+            As we welcome another year, I hope we
+            make more memories together. I hope we
+            continue to understand each other,
+            support each other, and never give up
+            on what we have.
+        </p>
+
+        <div class="hidden-letter" id="hiddenLetter">
+
+            <p>
+                I may not be beside you when the clock
+                strikes twelve, but please remember that
+                you are always in my thoughts and heart.
+            </p>
+
+            <p>
+                I hope this year brings you more happiness,
+                good health, and many blessings. I hope
+                you reach all your dreams and never give
+                up when life gets hard.
+            </p>
+
+            <p>
+                I may not be there beside you, but I will
+                always cheer for you and support you,
+                Shaishai.
+            </p>
+
+            <p>
+                I am so happy to have you, ShaiShaii.
+                Thank you for making my days better.
+            </p>
+
+            <div class="signature">
+                Heartt heartt :33
+                <br>
+                - johnnnweyyy ♡
+            </div>
+
+        </div>
+
+        <div style="text-align:center;">
+
+            <button class="read-btn" id="revealBtn"
+                onclick="revealLetter()">
+                Read More ♡
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SPECIAL MESSAGE -->
+
+<section class="special">
+
+    <div class="reveal">
+
+        <div class="special-heart" onclick="celebration()">
+            💛
+        </div>
+
+        <h2>Distance Means So Little</h2>
+
+        <p>
+            When someone means so much,
+            distance cannot change how special they are.
+            No matter how far we are,
+            I hope we keep choosing to understand,
+            care, and support each other.
+        </p>
+
+        <button class="surprise-btn" onclick="showSurprise()">
+            CLICK FOR A SURPRISE 💌
+        </button>
+
+        <div class="surprise-message" id="surpriseMessage">
+
+            <h3>ONE MORE THING, SHAI! 💛</h3>
+
+            <p>
+                If I could wish for one thing this year,
+                it would be more time, more memories,
+                and more happiness with you.
+                I am always cheering for you.
+                I heart you, mah! :33
+            </p>
+
+            <div style="font-size:35px;margin-top:15px;">
+                💛💙
+            </div>
+
+        </div>
+
+        <br><br>
+
+        <p>
+            Happy New Year, ShaiShaii! 🌻
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    Made with love, just for you.
+    <br>
+    <span>Forever sending you love from afar ♡</span>
+    <br><br>
+    12-08-26
+    <br>
+    HEARTT HEARTTT MAH!
+	<br>
+	- johnnnweyyy kulots
+</footer>
+
+<script>
+
+/* OPEN WEBSITE */
+
+const intro = document.getElementById("intro");
+const envelope = document.getElementById("envelope");
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+let playing = false;
+
+async function openWebsite() {
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        intro.classList.add("hide");
+    }, 350);
+
+    try {
+        await music.play();
+        playing = true;
+        musicBtn.innerHTML = "⏸ Pause";
+    } catch(error) {
+        playing = false;
+        musicBtn.innerHTML = "🎵 Play Music";
+    }
+
+    setTimeout(() => {
+        celebration();
+    }, 800);
+
+}
+
+/* MUSIC BUTTON */
+
+async function toggleMusic() {
+
+    if (playing) {
+
+        music.pause();
+        playing = false;
+        musicBtn.innerHTML = "🎵 Music";
+
+    } else {
+
+        try {
+            await music.play();
+            playing = true;
+            musicBtn.innerHTML = "⏸ Pause";
+        } catch(error) {
+            musicBtn.innerHTML = "🎵 Try Again";
+        }
+
+    }
+}
+
+/* LETTER REVEAL */
+
+function revealLetter() {
+
+    const letter = document.getElementById("hiddenLetter");
+    const button = document.getElementById("revealBtn");
+
+    letter.classList.toggle("show");
+
+    if(letter.classList.contains("show")) {
+
+        button.innerHTML = "Close Letter ♡";
+
+        setTimeout(() => {
+            letter.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }, 400);
+
+        celebration();
+
+    } else {
+
+        button.innerHTML = "Read More ♡";
+
+    }
+}
+
+/* SURPRISE MESSAGE */
+
+function showSurprise() {
+
+    const message = document.getElementById("surpriseMessage");
+
+    message.classList.toggle("show");
+
+    if(message.classList.contains("show")) {
+        celebration();
+
+        setTimeout(() => {
+            message.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }, 300);
+    }
+
+}
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+
+    });
+
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+/* ACTIVE NAVIGATION */
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 150;
+
+        if(window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if(link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+/* HEART CELEBRATION */
+
+function celebration() {
+
+    const symbols = ["💛", "💙", "🌻", "💛", "💙"];
+
+    for(let i = 0; i < 25; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+
+    }
+}
+
+/* CLICK RIPPLE EFFECT */
+
+document.addEventListener("click", function(e) {
+
+    const ripple = document.createElement("div");
+
+    ripple.className = "ripple";
+
+    ripple.style.left = e.clientX + "px";
+    ripple.style.top = e.clientY + "px";
+
+    document.body.appendChild(ripple);
+
+    setTimeout(() => {
+        ripple.remove();
+    }, 700);
+
+});
+
+</script>
+
+</body>
+</html>
